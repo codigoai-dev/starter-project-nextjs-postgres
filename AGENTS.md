@@ -5,7 +5,7 @@ Next.js (App Router) + TypeScript + PostgreSQL. A skeleton: a map of where files
 ## Architecture contract
 - `app/`: wiring only.
 - `core/`: what the product can't work without, plus shared plumbing. Works on its own.
-- `features/<name>/`: optional extras that use core (no `requires`) and plug into slots that core pages offer.
+- `features/<name>/`: optional extras that use core (never listed in `requires`) and plug into slots that core pages offer.
 - Core never imports from `features/` or `app/`. Its only permitted generated import is `Slot` from `generated/slots`.
 - Core and features share one shape (see Feature folder); create only what you need.
 - Before building, state the core/feature split. When reviewing, judge against these rules.
@@ -113,7 +113,7 @@ Only when yours can't work without it, or uses its data.
 | Error pages (404, 401, 403, 500) | `app/not-found.tsx`, `unauthorized.tsx`, `forbidden.tsx`, `error.tsx`, `global-error.tsx`; one shared `core/frontend/shell/ErrorPage.tsx`. Style `.error-page` and `.error-code` in `theme.css`. Keep messages fixed; never show error details. `unauthorized()` and `forbidden()` come from `next/navigation` |
 
 ## 4. Rules
-SEO, semantics and security apply even when the user never mentions them.
+SEO, semantics and security apply even when the user never mentions them. The starter's checks are a baseline, not complete protection.
 
 - **Isolation:** a feature edits only `features/<f>/`; core work stays in `core/`. Never edit `generated/` or `(gen)/` folders.
 - **Public pages (SEO):** server-rendered, unique title and description, canonical, sitemap, crawlable links, fast.
@@ -121,8 +121,8 @@ SEO, semantics and security apply even when the user never mentions them.
 - **Security:** treat every action and API route as public: check who may do it, on the server. Validate input,
   parameterized SQL only, no unsanitized HTML, send the browser only the data it needs, limit repeated attempts
   on logins and public forms, secrets in `.env` (never committed).
-- **Login** (only if asked): build it as a feature, `auth`. Hash passwords (`node:crypto` scrypt), use httpOnly
-  session cookies, no open sign-up unless asked. Export a `requireUser()` from its `backend/index.ts`; features
+- **Login** (only if asked): build it as a feature, `auth`. Hash passwords (`node:crypto` scrypt), use httpOnly,
+  SameSite=Lax session cookies, no open sign-up unless asked. Export a `requireUser()` from its `backend/index.ts`; features
   call it in every protected page, action and API, and list `auth` in `requires`.
 - Free by default: no paid or third-party service or script unless asked. No unneeded dependencies or duplicate code. Delete what you don't use.
 

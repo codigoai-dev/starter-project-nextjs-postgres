@@ -45,6 +45,8 @@ for (const id of ids) {
 const client = new pg.Client({ connectionString: url });
 await client.connect();
 try {
+  // A second run waits here until the first finishes. Released when the connection closes.
+  await client.query("select pg_advisory_lock(hashtext('migrate'))");
   await client.query('create table if not exists schema_migrations (id text primary key, applied_at timestamptz not null default now())');
   const applied = new Set((await client.query('select id from schema_migrations')).rows.map(r => r.id));
   let count = 0;
