@@ -4,10 +4,14 @@ import { Pool, type PoolClient, type QueryResultRow } from 'pg';
 const globalForPool = globalThis as unknown as { pool?: Pool };
 
 function getPool(): Pool {
-  globalForPool.pool ??= new Pool({
-    connectionString: process.env.DATABASE_URL ?? 'postgres://postgres:postgres@localhost:5432/app',
-    connectionTimeoutMillis: 5000,
-  });
+  if (!globalForPool.pool) {
+    globalForPool.pool = new Pool({
+      connectionString: process.env.DATABASE_URL ?? 'postgres://postgres:postgres@localhost:5432/app',
+      connectionTimeoutMillis: 5000,
+    });
+    // Without this, a database restart while a connection is idle stops the whole server.
+    globalForPool.pool.on('error', error => console.error('Database connection lost:', error.message));
+  }
   return globalForPool.pool;
 }
 
