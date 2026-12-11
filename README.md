@@ -1,6 +1,10 @@
-# nextjs-postgres
+# Free Next.js + PostgreSQL Starter Template & Boilerplate
 
-A skeleton for building a website or web app with an AI coding agent. It gives you and your agent a shared map of where everything goes, so a project stays organized as it grows. Nothing is prebuilt: no theme, no content, no features. Tell your agent what to build.
+A free Next.js + PostgreSQL starter template and boilerplate for building websites or web apps with an AI coding agent. It gives you a shared map of app wiring, core capabilities and optional features. A skeleton, not a finished product: no theme, content or optional features are included.
+
+[Free Next.js + PostgreSQL starter template: details and setup](https://codigoai.dev/library/stacks/nextjs-postgres).
+
+Related: [PERN](https://github.com/codigoai-dev/starter-project-pern) · [PERN + Fastify](https://github.com/codigoai-dev/starter-project-pern-fastify) · [React + FastAPI](https://github.com/codigoai-dev/starter-project-react-fastapi-postgres) · [All starter projects](https://codigoai.dev/library/stacks).
 
 It keeps code in the right place. It doesn't check that the code works or is secure, so review what gets built.
 
